@@ -1,0 +1,76 @@
+================================================================================
+02. AUTOMATED DATA CLEANING LOG
+================================================================================
+Original Dimensions : 10,000 rows x 8 columns
+Cleaned Dimensions  : 10,000 rows x 8 columns
+Rows Removed        : 0 (confirmed exact duplicates)
+
+--------------------------------------------------------------------------------
+1. STRUCTURAL & WHITESPACE STANDARDIZATION
+--------------------------------------------------------------------------------
+Column names standardized       : 0
+Text cells trimmed (whitespace) : 0
+Exact duplicate rows removed    : 0
+Why: Trimming prevents artificial duplicates/categories; removing only
+exact duplicates avoids deleting distinct transactions that share fields.
+
+--------------------------------------------------------------------------------
+2. MISSING VALUES & PLACEHOLDERS (BEFORE VS AFTER)
+--------------------------------------------------------------------------------
+          Column  Blank_Before  ERROR_Before  UNKNOWN_Before  Total_Missing_Before  Missing_After
+  Transaction ID             0             0               0                     0              0
+            Item           333           292             344                   969            969
+        Quantity           138           170             171                   479             38
+  Price Per Unit           179           190             164                   533             38
+     Total Spent           173           164             165                   502             40
+  Payment Method          2579           306             293                  3178           3178
+        Location          3265           358             338                  3961           3961
+Transaction Date           159           142             159                   460            460
+
+Total Missing Before (Blanks + Placeholders) : 10,082
+Total Missing After                          : 8,684
+Why: ERROR and UNKNOWN are non-informative placeholders, so converting them
+to NaN prevents them from corrupting statistics and category counts.
+
+--------------------------------------------------------------------------------
+3. NUMERIC, DATE & CATEGORICAL CONVERSIONS
+--------------------------------------------------------------------------------
+Invalid non-placeholder values coerced to NaN in Quantity: 0
+Invalid non-placeholder values coerced to NaN in Price Per Unit: 0
+Invalid non-placeholder values coerced to NaN in Total Spent: 0
+Invalid non-placeholder values coerced to NaT in Transaction Date: 0
+Standardized text values in Item: 0
+Standardized text values in Payment Method: 0
+Standardized text values in Location: 0
+Why: Safe coercion (errors='coerce') preserves valid records while isolating
+unparseable entries instead of crashing or fabricating values.
+
+--------------------------------------------------------------------------------
+4. MATHEMATICAL RECOVERY COUNTS
+--------------------------------------------------------------------------------
+Recovered Quantity       : 441
+Recovered Price Per Unit : 495
+Recovered Total Spent    : 462
+Total Values Recovered   : 1,398
+Why: When exactly 1 of (Quantity, Price Per Unit, Total Spent) is missing
+and the other 2 are valid positive numbers, the missing value is uniquely
+determined by Total Spent = Quantity * Price Per Unit. Arbitrary means/zeros
+were NOT used because they distort financial totals.
+
+--------------------------------------------------------------------------------
+5. DUPLICATE TRANSACTION IDs & ARITHMETIC / REMAINING ISSUES
+--------------------------------------------------------------------------------
+Unique Duplicate Transaction IDs : 0
+Extra Rows with Duplicate IDs    : 0
+Negative Quantity Values         : 0
+Negative Price Per Unit Values   : 0
+Negative Total Spent Values      : 0
+Non-Positive Quantity Values     : 0
+Non-Integer Quantity Values      : 0
+Arithmetic Mismatches (> $0.01)  : 0
+
+Unresolved Missing Values Policy:
+- Missing Transaction IDs, Items, Payment Methods, Locations, and Dates
+  were intentionally preserved as missing rather than fabricated.
+- Missing financial fields where >= 2 of the 3 values were missing remain
+  NaN so downstream reporting stays honest and accurate.

@@ -1,0 +1,103 @@
+================================================================================
+01. AUTOMATED DATA INSPECTION REPORT
+================================================================================
+Source File : data/dirty_cafe_sales.csv
+Dimensions  : 10,000 rows x 8 columns
+
+--------------------------------------------------------------------------------
+1. COLUMN NAMES AND INFERRED DATA TYPES
+--------------------------------------------------------------------------------
+          Column Inferred_Dtype  Column_Name_Has_Whitespace
+  Transaction ID            str                       False
+            Item            str                       False
+        Quantity            str                       False
+  Price Per Unit            str                       False
+     Total Spent            str                       False
+  Payment Method            str                       False
+        Location            str                       False
+Transaction Date            str                       False
+
+--------------------------------------------------------------------------------
+2. MISSING VALUES, PLACEHOLDERS, AND WHITESPACE BY COLUMN
+--------------------------------------------------------------------------------
+Note: 'Potential_Missing' = Genuine_Blank_Or_Whitespace + ERROR + UNKNOWN.
+          Column  Genuine_Blank  ERROR  UNKNOWN  Potential_Missing Missing_%  Leading_Trailing_WS
+  Transaction ID              0      0        0                  0     0.00%                    0
+            Item            333    292      344                969     9.69%                    0
+        Quantity            138    170      171                479     4.79%                    0
+  Price Per Unit            179    190      164                533     5.33%                    0
+     Total Spent            173    164      165                502     5.02%                    0
+  Payment Method           2579    306      293               3178    31.78%                    0
+        Location           3265    358      338               3961    39.61%                    0
+Transaction Date            159    142      159                460     4.60%                    0
+
+Total Genuine Blank/Whitespace Cells : 6,826
+Total ERROR Placeholders             : 1,622
+Total UNKNOWN Placeholders           : 1,634
+Total Potential Missing Values       : 10,082
+Cells with Leading/Trailing Spaces   : 0
+
+--------------------------------------------------------------------------------
+3. DUPLICATE ROW AND TRANSACTION ID CHECKS
+--------------------------------------------------------------------------------
+Exact Duplicate Rows (raw)                : 0
+Exact Duplicate Rows (after trim)         : 0
+Duplicate Transaction IDs (unique IDs)    : 0
+Extra Rows with Duplicate Transaction IDs : 0
+
+--------------------------------------------------------------------------------
+4. NUMERIC COLUMN VALIDATION & DESCRIPTIVE STATISTICS
+--------------------------------------------------------------------------------
+        Column  Valid_Numeric  Invalid_NonPlaceholder  Negative_Values  Zero_Values
+      Quantity           9521                       0                0            0
+Price Per Unit           9467                       0                0            0
+   Total Spent           9498                       0                0            0
+
+Descriptive Statistics (Valid Numeric Values Only):
+        Column  count  mean   std  min  25%  50%  75%  max
+      Quantity 9521.0 3.028 1.419  1.0  2.0  3.0  4.0  5.0
+Price Per Unit 9467.0 2.950 1.278  1.0  2.0  3.0  4.0  5.0
+   Total Spent 9498.0 8.924 6.010  1.0  4.0  8.0 12.0 25.0
+
+--------------------------------------------------------------------------------
+5. TRANSACTION DATE VALIDATION
+--------------------------------------------------------------------------------
+Valid Parsed Dates       : 9,540
+Blank/Placeholder Dates  : 460
+Invalid Non-Placeholder  : 0
+Earliest Valid Date      : 2023-01-01
+Latest Valid Date        : 2023-12-31
+
+--------------------------------------------------------------------------------
+6. CATEGORICAL COLUMNS: FREQUENCY COUNTS & CONSISTENCY
+--------------------------------------------------------------------------------
+Column: Item (Case-variant groups: 0)
+    Item  Count Percent
+   Juice   1171  11.71%
+  Coffee   1165  11.65%
+   Salad   1148  11.48%
+    Cake   1139  11.39%
+Sandwich   1131  11.31%
+Smoothie   1096  10.96%
+  Cookie   1092  10.92%
+     Tea   1089  10.89%
+ UNKNOWN    344   3.44%
+ <BLANK>    333   3.33%
+   ERROR    292   2.92%
+
+Column: Payment Method (Case-variant groups: 0)
+Payment Method  Count Percent
+       <BLANK>   2579  25.79%
+Digital Wallet   2291  22.91%
+   Credit Card   2273  22.73%
+          Cash   2258  22.58%
+         ERROR    306   3.06%
+       UNKNOWN    293   2.93%
+
+Column: Location (Case-variant groups: 0)
+Location  Count Percent
+ <BLANK>   3265  32.65%
+Takeaway   3022  30.22%
+In-store   3017  30.17%
+   ERROR    358   3.58%
+ UNKNOWN    338   3.38%

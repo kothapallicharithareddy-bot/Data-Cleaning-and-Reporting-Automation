@@ -1,0 +1,49 @@
+================================================================================
+03. AUTOMATED DATA VALIDATION REPORT
+================================================================================
+Raw Dimensions     : 10,000 rows x 8 columns
+Cleaned Dimensions : 10,000 rows x 8 columns
+Original File Intact (root == data copy): True
+
+--------------------------------------------------------------------------------
+1. DUPLICATE VALIDATION
+--------------------------------------------------------------------------------
+Exact Duplicates Before : 0
+Exact Duplicates After  : 0
+Duplicate Transaction IDs Before : 0
+Duplicate Transaction IDs After  : 0
+
+--------------------------------------------------------------------------------
+2. MISSING VALUES & PLACEHOLDERS COMPARISON
+--------------------------------------------------------------------------------
+          Column  Genuine_Missing_Before  Placeholders_Before  Missing_Before  Missing_After  Missing_Percent_Before  Missing_Percent_After  Placeholders_After
+  Transaction ID                       0                    0               0              0                    0.00                   0.00                   0
+            Item                     333                  636             969            969                    9.69                   9.69                   0
+        Quantity                     138                  341             479             38                    4.79                   0.38                   0
+  Price Per Unit                     179                  354             533             38                    5.33                   0.38                   0
+     Total Spent                     173                  329             502             40                    5.02                   0.40                   0
+  Payment Method                    2579                  599            3178           3178                   31.78                  31.78                   0
+        Location                    3265                  696            3961           3961                   39.61                  39.61                   0
+Transaction Date                     159                  301             460            460                    4.60                   4.60                   0
+
+Genuine Missing Before    : 6,826
+Placeholders Before       : 3,256
+Total Missing Before      : 10,082
+Total Missing After       : 8,684
+Remaining Placeholders    : 0
+
+--------------------------------------------------------------------------------
+3. DATA TYPES, NUMERIC, DATE & ARITHMETIC CHECKS
+--------------------------------------------------------------------------------
+Quantity        | dtype=float64  | valid=9,962 | invalid_non_blank=0 | negative=0
+Price Per Unit  | dtype=float64  | valid=9,962 | invalid_non_blank=0 | negative=0
+Total Spent     | dtype=float64  | valid=9,960 | invalid_non_blank=0 | negative=0
+Transaction Date| dtype=datetime64[us] | valid=9,540 | invalid_non_blank=0
+Non-Positive Quantities  : 0
+Non-Integer Quantities   : 0
+Arithmetic Mismatches    : 0
+
+--------------------------------------------------------------------------------
+4. DATA QUALITY LIMITATIONS & HONEST ASSESSMENT
+--------------------------------------------------------------------------------
+Note: 8,684 missing values remain in the cleaned dataset (not 100% complete) because non-recoverable categorical, date, ID, and multi-missing financial fields were intentionally not fabricated.

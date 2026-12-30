@@ -1,0 +1,128 @@
+================================================================================
+1. PROJECT TITLE
+================================================================================
+Data Cleaning & Reporting Automation (Cafe Sales Dataset)
+
+--------------------------------------------------------------------------------
+2. OBJECTIVE
+--------------------------------------------------------------------------------
+Automate end-to-end data inspection, cleaning, validation, visual reporting, and summary generation using Python and pandas for reproducible analysis.
+
+--------------------------------------------------------------------------------
+3. DATASET INFORMATION & 4. DIMENSIONS
+--------------------------------------------------------------------------------
+Source Dataset      : data/dirty_cafe_sales.csv
+Cleaned Dataset     : data/cleaned_data.csv
+Original Dimensions : 10,000 rows x 8 columns
+Cleaned Dimensions  : 10,000 rows x 8 columns
+Original Intact     : True
+
+--------------------------------------------------------------------------------
+5-10. DATA CLEANING, MISSING VALUES, DUPLICATES & RECOVERY SUMMARY
+--------------------------------------------------------------------------------
+Rows Removed (Exact Duplicates)  : 0
+Exact Duplicates (Before/After)  : 0 / 0
+Duplicate Txn IDs (Before/After) : 0 / 0
+Genuine Blanks Before Cleaning   : 6,826
+ERROR/UNKNOWN Placeholders Before: 3,256
+Total Missing Before             : 10,082
+Total Missing After              : 8,684
+Missing-Value Reduction          : 13.87% (1,398 values resolved)
+Remaining Placeholders After     : 0
+Mathematical Recoveries          : 1,398 (Quantity=441, Price Per Unit=495, Total Spent=462)
+Arithmetic Mismatches (> $0.01)  : 0
+
+--------------------------------------------------------------------------------
+11. DATA QUALITY COMPARISON BY COLUMN
+--------------------------------------------------------------------------------
+          Column  Genuine_Missing_Before  Placeholders_Before  Missing_Before  Missing_After  Missing_Percent_Before  Missing_Percent_After  Placeholders_After
+  Transaction ID                       0                    0               0              0                    0.00                   0.00                   0
+            Item                     333                  636             969            969                    9.69                   9.69                   0
+        Quantity                     138                  341             479             38                    4.79                   0.38                   0
+  Price Per Unit                     179                  354             533             38                    5.33                   0.38                   0
+     Total Spent                     173                  329             502             40                    5.02                   0.40                   0
+  Payment Method                    2579                  599            3178           3178                   31.78                  31.78                   0
+        Location                    3265                  696            3961           3961                   39.61                  39.61                   0
+Transaction Date                     159                  301             460            460                    4.60                   4.60                   0
+
+--------------------------------------------------------------------------------
+12. RECORDED SALES SUMMARY (CLEANED AVAILABLE RECORDS ONLY)
+--------------------------------------------------------------------------------
+Transactions with Recorded Total Spent : 9,960 of 10,000
+Transactions Missing Total Spent       : 40 (excluded, not treated as $0)
+Total Recorded Sales                   : $88,952.00
+Average Recorded Transaction           : $8.93
+Median Recorded Transaction            : $8.00
+
+--------------------------------------------------------------------------------
+13. TOTAL RECORDED SALES BY ITEM
+--------------------------------------------------------------------------------
+Excluded Records (missing Item or Total Spent): 1,006
+    Item Recorded_Sales
+   Salad     $17,320.00
+Sandwich     $13,664.00
+Smoothie     $13,320.00
+   Juice     $10,509.00
+    Cake     $10,395.00
+  Coffee      $7,062.00
+     Tea      $4,951.50
+  Cookie      $3,223.00
+
+--------------------------------------------------------------------------------
+14. RECORDED SALES BY PAYMENT METHOD
+--------------------------------------------------------------------------------
+Excluded Records (missing Payment Method or Total Spent): 3,204
+Payment_Method Recorded_Sales
+   Credit Card     $20,427.00
+Digital Wallet     $20,383.50
+          Cash     $20,366.50
+
+--------------------------------------------------------------------------------
+15. MONTHLY RECORDED SALES SUMMARY
+--------------------------------------------------------------------------------
+Excluded Records (missing Transaction Date or Total Spent): 499
+  Month Recorded_Sales
+2023-01      $7,242.00
+2023-02      $6,633.50
+2023-03      $7,214.50
+2023-04      $7,168.00
+2023-05      $6,941.50
+2023-06      $7,350.00
+2023-07      $6,877.50
+2023-08      $7,077.50
+2023-09      $6,846.00
+2023-10      $7,302.00
+2023-11      $6,957.00
+2023-12      $7,177.00
+
+--------------------------------------------------------------------------------
+16. RECORDS EXCLUDED FROM EACH BUSINESS ANALYSIS
+--------------------------------------------------------------------------------
+- Overall Recorded Sales Summary : 40 excluded
+- Sales by Item                  : 1,006 excluded
+- Sales by Payment Method        : 3,204 excluded
+- Monthly Sales Trend            : 499 excluded
+
+--------------------------------------------------------------------------------
+17. DATA QUALITY LIMITATIONS
+--------------------------------------------------------------------------------
+- Unresolved missing values (8,684 cells) were intentionally preserved rather than fabricated, so sales totals reflect recorded sales rather than complete business revenue.
+- High missingness in Location (39.61%) and Payment Method (31.78%) limits channel-level completeness.
+
+--------------------------------------------------------------------------------
+18. GENERATED VISUALIZATION FILES
+--------------------------------------------------------------------------------
+- visualizations/01_data_quality_comparison.png
+- visualizations/02_sales_by_item.png
+- visualizations/03_sales_by_payment_method.png
+- visualizations/04_monthly_sales_trend.png
+
+--------------------------------------------------------------------------------
+19. REPRODUCIBILITY INSTRUCTIONS
+--------------------------------------------------------------------------------
+Run the entire pipeline from the project root with: python main.py
+
+--------------------------------------------------------------------------------
+20. CONCLUSION
+--------------------------------------------------------------------------------
+Automating inspection, cleaning, validation, and reporting in Python eliminates repetitive manual spreadsheet work, enforces consistent rules, preserves the raw dataset, and makes every report and chart reproducible in seconds.
